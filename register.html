@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MedReminder - Đăng ký</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body
+    class="d-flex align-items-center justify-content-center bg-light"
+    style="min-height: 100vh"
+  >
+    <div
+      class="card shadow border-0 my-4"
+      style="width: 100%; max-width: 460px; border-radius: 15px"
+    >
+      <div class="card-body p-4 p-md-5">
+        <div class="text-center mb-4">
+          <div
+            class="bg-primary text-white d-inline-block rounded-circle p-3 mb-3 shadow-sm"
+          >
+            <i class="bi bi-person-plus fs-1"></i>
+          </div>
+          <h3 class="fw-bold text-primary">Tạo tài khoản</h3>
+          <p class="text-muted mb-0">Đăng ký tài khoản bệnh nhân MedReminder</p>
+        </div>
+
+        <div
+          id="registerSuccess"
+          class="alert alert-success py-2 text-center"
+          style="display: none; font-size: 0.9rem"
+          role="alert"
+        >
+          <i class="bi bi-check-circle"></i> Đăng ký thành công! Đang chuyển về đăng nhập...
+        </div>
+
+        <div
+          id="registerError"
+          class="alert alert-danger py-2 text-center"
+          style="display: none; font-size: 0.9rem"
+          role="alert"
+        ></div>
+
+        <form id="registerForm">
+          <div class="mb-3">
+            <label for="fullName" class="form-label fw-semibold text-secondary">
+              Họ và tên <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              class="form-control"
+              id="fullName"
+              placeholder="VD: Nguyễn Văn A"
+              required
+            />
+            <div class="text-danger mt-1 fw-bold small" id="errFullName" style="display: none">
+              Vui lòng nhập họ và tên!
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="username" class="form-label fw-semibold text-secondary">
+              Tên đăng nhập <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              class="form-control"
+              id="username"
+              placeholder="Tối thiểu 3 ký tự, không dấu cách"
+              required
+            />
+            <div class="text-danger mt-1 fw-bold small" id="errUsername" style="display: none">
+              Tên đăng nhập không hợp lệ hoặc đã tồn tại!
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="password" class="form-label fw-semibold text-secondary">
+              Mật khẩu <span class="text-danger">*</span>
+            </label>
+            <div class="input-group">
+              <input
+                type="password"
+                class="form-control"
+                id="password"
+                placeholder="Tối thiểu 6 ký tự"
+                required
+              />
+              <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            <div class="text-danger mt-1 fw-bold small" id="errPassword" style="display: none">
+              Mật khẩu phải có ít nhất 6 ký tự!
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="confirmPassword" class="form-label fw-semibold text-secondary">
+              Nhập lại mật khẩu <span class="text-danger">*</span>
+            </label>
+            <input
+              type="password"
+              class="form-control"
+              id="confirmPassword"
+              placeholder="Nhập lại mật khẩu"
+              required
+            />
+            <div class="text-danger mt-1 fw-bold small" id="errConfirmPassword" style="display: none">
+              Mật khẩu nhập lại không khớp!
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-primary w-100 fw-bold py-2"
+            id="btnRegister"
+          >
+            Đăng ký tài khoản
+          </button>
+        </form>
+
+        <hr class="my-4" />
+
+        <div class="text-center" style="font-size: 0.9rem">
+          <span class="text-muted">Đã có tài khoản?</span>
+          <a href="login.html" class="fw-bold text-decoration-none">Đăng nhập ngay</a>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/register.js"></script>
+  </body>
+</html>

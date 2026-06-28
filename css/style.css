@@ -1,0 +1,73 @@
+/* =========================================
+   1. CÀI ĐẶT CHUNG (GLOBAL STYLES)
+   ========================================= */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa; /* Màu nền dự phòng */
+}
+
+/* =========================================
+   2. TRANG ĐĂNG NHẬP (LOGIN)
+   ========================================= */
+/* Thay đổi màu nền của body ở trang login thành gradient mềm mại */
+body.bg-light {
+  background: linear-gradient(135deg, #e3f2fd 0%, #f8f9fa 100%) !important;
+}
+
+/* Tinh chỉnh thẻ Card của trang đăng nhập */
+.card {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Hiệu ứng nổi bật (Shadow & Transform) khi di chuột */
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Khung viền cho icon logo tròn */
+.rounded-circle.bg-primary {
+  width: 70px;
+  height: 70px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Căn chỉnh Input để tạo cảm giác rộng rãi, dễ nhìn */
+.form-control {
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+/* =========================================
+   3. CÁC THÀNH PHẦN UI DÙNG CHUNG (CHO TRANG PUBLIC & ADMIN)
+   ========================================= */
+/* Hiệu ứng Card chung cho các trang hiển thị dữ liệu */
+.hover-card {
+  border: none;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.hover-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Nút bấm bo tròn nhẹ */
+.btn {
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+/* Làm mờ các thẻ bệnh nhân khi đã uống thuốc xong */
+.item-done {
+  opacity: 0.65;
+  background-color: #f8f9fa;
+}

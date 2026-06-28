@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin - Quản lý Lịch Thuốc</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="admin-dashboard.html"
+          ><i class="bi bi-hospital"></i> Hệ Thống Quản Trị</a
+        >
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="admin-dashboard.html"
+                ><i class="bi bi-pie-chart-fill"></i> Thống Kê</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active fw-bold" href="admin-schedules.html"
+                ><i class="bi bi-calendar-check"></i> Lịch Thuốc</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="admin-patients.html"
+                ><i class="bi bi-people"></i> Bệnh Nhân</a
+              >
+            </li>
+          </ul>
+          <div class="d-flex align-items-center">
+            <span class="text-white me-3 d-none d-sm-block"
+              ><i class="bi bi-person-badge"></i> Bác sĩ trực</span
+            >
+            <button class="btn btn-danger btn-sm fw-bold" id="btnLogout">
+              <i class="bi bi-box-arrow-right"></i> Đăng xuất
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container my-5">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold text-dark mb-0">Hồ sơ Lịch Uống Thuốc</h3>
+        <button class="btn btn-primary fw-bold shadow-sm" id="btnAdd">
+          <i class="bi bi-plus-lg border-end border-light pe-2 me-1"></i> Thêm
+          Lịch Mới
+        </button>
+      </div>
+
+      <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0 bg-white">
+            <thead class="table-light text-secondary">
+              <tr>
+                <th class="ps-4">Bệnh nhân</th>
+                <th>Tên thuốc</th>
+                <th>Liều lượng</th>
+                <th>Giờ uống</th>
+                <th>Trạng thái</th>
+                <th class="text-center pe-4">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <tr>
+                <td colspan="6" class="text-center py-5">
+                  <div class="spinner-border text-primary"></div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="formModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+          <div class="modal-header bg-primary text-white border-0">
+            <h5 class="modal-title fw-bold" id="modalTitle">
+              Thêm Lịch Uống Thuốc
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body p-4">
+            <form id="scheduleForm">
+              <input type="hidden" id="recordId" />
+
+              <div class="mb-3">
+                <label class="form-label fw-semibold"
+                  >Tên Bệnh Nhân <span class="text-danger">*</span></label
+                >
+                <select class="form-select bg-light" id="patientName">
+                  <option value="">-- Đang tải dữ liệu... --</option>
+                </select>
+                <div
+                  class="text-danger mt-1 fw-bold"
+                  id="errName"
+                  style="display: none; font-size: 0.85rem"
+                >
+                  Vui lòng chọn bệnh nhân!
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-semibold"
+                  >Tên Thuốc <span class="text-danger">*</span></label
+                >
+                <input
+                  type="text"
+                  class="form-control bg-light"
+                  id="medName"
+                  placeholder="VD: Paracetamol 500mg"
+                />
+                <div
+                  class="text-danger mt-1 fw-bold"
+                  id="errMed"
+                  style="display: none; font-size: 0.85rem"
+                >
+                  Bắt buộc nhập tên thuốc!
+                </div>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-6">
+                  <label class="form-label fw-semibold"
+                    >Liều lượng <span class="text-danger">*</span></label
+                  >
+                  <input
+                    type="text"
+                    class="form-control bg-light"
+                    id="dosage"
+                    placeholder="VD: 1 viên"
+                  />
+                  <div
+                    class="text-danger mt-1 fw-bold"
+                    id="errDosage"
+                    style="display: none; font-size: 0.85rem"
+                  >
+                    Bắt buộc nhập!
+                  </div>
+                </div>
+                <div class="col-6">
+                  <label class="form-label fw-semibold"
+                    >Giờ uống <span class="text-danger">*</span></label
+                  >
+                  <input type="time" class="form-control bg-light" id="time" />
+                  <div
+                    class="text-danger mt-1 fw-bold"
+                    id="errTime"
+                    style="display: none; font-size: 0.85rem"
+                  >
+                    Bắt buộc nhập!
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer border-0 bg-light">
+            <button
+              type="button"
+              class="btn btn-outline-secondary fw-bold"
+              data-bs-dismiss="modal"
+            >
+              Hủy
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary fw-bold px-4"
+              id="btnSave"
+            >
+              Lưu Dữ Liệu
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div
+        id="adminToast"
+        class="toast align-items-center text-bg-dark border-0 shadow"
+        role="alert"
+      >
+        <div class="d-flex">
+          <div class="toast-body fw-bold" id="toastMessage">
+            Thao tác thành công!
+          </div>
+          <button
+            type="button"
+            class="btn-close btn-close-white me-2 m-auto"
+            data-bs-dismiss="toast"
+          ></button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>

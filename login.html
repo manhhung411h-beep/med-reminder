@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MedReminder - Đăng nhập</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body
+    class="d-flex align-items-center justify-content-center bg-light"
+    style="height: 100vh"
+  >
+    <div
+      class="card shadow border-0"
+      style="width: 100%; max-width: 400px; border-radius: 15px"
+    >
+      <div class="card-body p-4 p-md-5">
+        <div class="text-center mb-4">
+          <div
+            class="bg-primary text-white d-inline-block rounded-circle p-3 mb-3 shadow-sm"
+          >
+            <i class="bi bi-capsule fs-1"></i>
+          </div>
+          <h3 class="fw-bold text-primary">MedReminder</h3>
+          <p class="text-muted">Hệ thống Quản lý & Nhắc nhở</p>
+        </div>
+
+        <div
+          id="loginError"
+          class="alert alert-danger py-2 text-center"
+          style="display: none; font-size: 0.9rem"
+          role="alert"
+        >
+          <i class="bi bi-exclamation-triangle"></i> Sai tên đăng nhập hoặc mật
+          khẩu!
+        </div>
+
+        <form id="loginForm">
+          <div class="mb-3">
+            <label for="username" class="form-label fw-semibold text-secondary"
+              >Tên đăng nhập</label
+            >
+            <input
+              type="text"
+              class="form-control"
+              id="username"
+              placeholder="Nhập tên đăng nhập"
+              required
+            />
+          </div>
+          <div class="mb-4">
+            <label for="password" class="form-label fw-semibold text-secondary"
+              >Mật khẩu</label
+            >
+            <input
+              type="password"
+              class="form-control"
+              id="password"
+              placeholder="Nhập mật khẩu"
+              required
+            />
+          </div>
+          <button
+            type="submit"
+            class="btn btn-primary w-100 fw-bold py-2"
+            id="btnLogin"
+          >
+            Đăng nhập hệ thống
+          </button>
+        </form>
+
+        <div class="text-center mt-3" style="font-size: 0.9rem">
+          <span class="text-muted">Chưa có tài khoản?</span>
+          <a href="register.html" class="fw-bold text-decoration-none">Đăng ký ngay</a>
+        </div>
+
+        <hr class="my-4" />
+
+        <div class="text-center text-muted" style="font-size: 0.85rem">
+          <p class="mb-1 fw-bold text-dark">Tài khoản chấm bài:</p>
+          <p class="mb-1">
+            Bác sĩ/Admin: <strong>admin</strong> | Pass: <strong>123456</strong>
+          </p>
+          <p class="mb-0">
+            Bệnh nhân: <strong>benhnhan</strong> | Pass: <strong>123456</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+  </body>
+</html>
